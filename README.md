@@ -5,7 +5,7 @@
 **The Ultimate Decentralized Payment Testing & Automation Extension**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/badge/Version-3.0%20(Open%20Source)-blue.svg)](https://github.com/TerminatedCoder/Binary-OS)
+[![Version](https://img.shields.io/badge/Version-3.2.1%20(Open%20Source)-blue.svg)](https://github.com/TerminatedCoder/Binary-OS)
 [![Platform](https://img.shields.io/badge/Platform-Chrome%20Extension-4285F4.svg?logo=googlechrome&logoColor=white)](https://github.com/TerminatedCoder/Binary-OS)
 [![Developer](https://img.shields.io/badge/Developer-TerminatedCoder-red.svg)](https://github.com/TerminatedCoder)
 
@@ -22,8 +22,24 @@
 
 ---
 
-## 🎯 Target Compatibility
-> **Important Note:** The current version of this extension's DOM selectors and API interceptors are heavily optimized and hardcoded to operate **exclusively on `checkout.stripe.com`** and Stripe-hosted payment pages. It will not automatically trigger or autofill on custom-built forms or other payment gateways (like PayPal, Braintree, etc.) without modifying the source code.
+## 🎯 Supported Payment Gateways
+
+Binary OS supports **9 configurable payment gateways** (with per-gateway toggles for **Card Replacement** and **CVV Bypass** under **🔧 Gateway Settings**), plus WooCommerce checkout response tracking:
+
+| Gateway | Domains / Endpoints | Supported Features |
+| :--- | :--- | :--- |
+| **Stripe** *(Full Suite)* | `checkout.stripe.com`, `pay.stripe.com`, `buy.stripe.com`, `donate.stripe.com`, `/c/pay/cs_*`, `/g/pay/cs_*`, `api.stripe.com`, Stripe Elements | Card Replacement, CVV & PUA Bypass, Stripe Security Bypass, 3DS2 Handler & Auto-Dismiss, Classic Layout, Auto-Hitter Overlay & Tracking |
+| **Adyen** | `adyen.com`, `checkoutshopper*.adyen.com`, `/payments/adyen` | Card Replacement, CVV Bypass, Iframe Autofill & Status Tracking |
+| **Checkout.com** | `checkout.com`, `api.checkout.com`, `card-acquisition-gateway.checkout.com` | Card Replacement, CVV Bypass, Iframe Autofill & Status Tracking |
+| **Recurly** | `recurly.com`, `api.recurly.com`, `/recurly/` | Card Replacement, CVV Bypass & Status Tracking |
+| **Xsolla** | `xsolla.com`, `secure.xsolla.com`, `directpayment` | Card Replacement, CVV Bypass, Encrypted Payload Hook, Iframe Autofill & Tracking |
+| **Whop** | `whop.com`, `whop.com/checkout/`, `js.basistheory.com` | Card Replacement, CVV Bypass, Autofill & Status Tracking |
+| **Nord / Hostinger** | `nordpayments.com`, `hostinger.com/api/v1/direct-payment` | Card Replacement, CVV Bypass & Direct Payment Interception |
+| **IONOS** | `ionos.com`, `pay.ionos.com` | Card Replacement, CVV Bypass, Iframe Autofill & Detection |
+| **Pay.com** | `pay.com`, `js.pay.com` | Card Replacement, CVV Bypass & Gateway Detection |
+| **WooCommerce** | `wc-ajax=checkout`, `/wp-admin/admin-ajax.php` | Checkout Response Interception & Status Parsing |
+
+> **Note:** **Stripe Hosted Checkout** (`checkout.stripe.com`, `/c/pay/`, `/g/pay/`) and **Stripe Elements** carry the deepest automation support (including the Auto-Hitter Overlay, 3DS Auto-Dismiss, and Stripe Security Bypass). Unsupported third-party wallets/gateways (such as PayPal or Braintree) are not covered automatically without adding custom selectors/rules.
 
 ---
 
@@ -48,7 +64,7 @@ A built-in network engine that natively tests your proxy list directly through C
 * **Instant Purge:** Pings IPs with a strict 5-second timeout and immediately deletes dead proxies from your list, saving only the live ones.
 
 ### 🤖 Auto-Hitter & Silent Operations
-* **Automated Injection:** Automatically detects Stripe gateways, fills forms, bypasses captchas/bloatware, and submits the transaction.
+* **Automated Injection:** Automatically detects supported gateways, fills forms, bypasses captchas/bloatware, and submits the transaction.
 * **Scamalytics Bypass:** Built-in protection against Scamalytics API rate limits and HTML crashes.
 * **Silent Declines:** Massive red error boxes are gone. Declines fail silently in the background, showing only a sleek, tiny 3-second popup with the exact technical `code` and `decline_code`.
 
@@ -73,11 +89,11 @@ Because this is a developer tool, it is not hosted on the Chrome Web Store. You 
    ```bash
    git clone https://github.com/TerminatedCoder/Auto-Hitter.git
    ```
-3. **Open Extension Settings:** Open Google Chrome and navigate to `chrome://extensions/`.
-4. **Enable Developer Mode:** Toggle the **"Developer mode"** switch in the top right corner.
-5. **Load Unpacked:** Click the **"Load unpacked"** button in the top left corner.
-6. **Select Folder:** Select the folder where you extracted the Binary OS files.
-7. **Pin & Launch:** Pin the Binary OS extension to your toolbar and click the icon to open the Dashboard!
+2. **Open Extension Settings:** Open Google Chrome and navigate to `chrome://extensions/`.
+3. **Enable Developer Mode:** Toggle the **"Developer mode"** switch in the top right corner.
+4. **Load Unpacked:** Click the **"Load unpacked"** button in the top left corner.
+5. **Select Folder:** Select the folder where you extracted the Binary OS files.
+6. **Pin & Launch:** Pin the Binary OS extension to your toolbar and click the icon to open the Bypass Mini Popup (or **↗ Dashboard** for the full interface)!
 
 ---
 
